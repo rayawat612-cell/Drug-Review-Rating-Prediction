@@ -1,21 +1,48 @@
 # Drug Review Rating Prediction and Generative Analysis
 
-Academic NLP and deep learning project by **Raya Wattad**, prepared for Prof. Kobi Gal (June 2026).
+Academic deep learning and NLP project by **Raya Wattad**, prepared for Prof. Kobi Gal (June 2026).
 
 ## Overview
-Transformer-based prediction of drug-review ratings on a 1–10 scale, alongside review summarization and sentiment classification using generative AI.
+This project combines ten-class drug-review rating prediction with generative review summarization and binary sentiment classification.
 
-## Technologies and methodology
-- Python, NLP, exploratory data analysis and transformer architectures.
-- DistilBERT for ten-class rating prediction.
-- FLAN-T5 for generative review analysis.
-- Class-weighted cross-entropy and stratified validation to address class imbalance.
+## Project workflow
+
+1. Exploratory data analysis: rating imbalance, review lengths, drug frequencies and medical conditions.
+2. Text preprocessing: combine drug name, condition and review; handle missing conditions; map ratings to class labels.
+3. Fine-tune DistilBERT for rating prediction, using a stratified training/validation split and weighted cross-entropy.
+4. Use FLAN-T5-small to generate concise summaries and sentiment labels, comparing direct and structured prompting strategies.
+5. Evaluate classification performance and analyze limitations.
+
+## Dataset and models
+
+The academic report describes 161,297 training reviews and 53,766 test reviews from the Drugs.com review dataset. Raw reviews are not distributed here.
+
+| Component | Approach |
+| --- | --- |
+| Rating prediction | DistilBERT |
+| Summarization and sentiment | FLAN-T5-small |
+| Class imbalance | Weighted cross-entropy |
+| Evaluation | Accuracy, weighted precision, recall and F1 |
+
+## Reported validation results
+
+| Metric | Score |
+| --- | ---: |
+| Accuracy | 37.2% |
+| Weighted precision | 37.1% |
+| Weighted recall | 37.2% |
+| Weighted F1 | 36.5% |
+
+These values are reported in the original academic report and have not been independently reproduced. Ten-class classification remains challenging; the model is affected by imbalanced rating frequencies. The report does not provide quantitative evaluation of summary quality or sentiment accuracy.
 
 ## Repository status
-Portfolio overview only. Original source code, full report, model weights and raw review data are not currently included. This is not yet a runnable implementation.
+
+This is a portfolio case study based on the academic project report, not a runnable source-code release. The original implementation, full report, model weights, raw reviews and generated review-level outputs are not included.
 
 ## References
-- [DistilBERT](https://arxiv.org/abs/1910.01108)
-- [FLAN-T5](https://arxiv.org/abs/2210.11416)
 
-Academic research project; not a medical recommendation system.
+- [Gräßer et al., Aspect-based sentiment analysis of drug reviews (2018)](https://doi.org/10.1145/3194658.3194677)
+- [Sanh et al., DistilBERT (2019)](https://arxiv.org/abs/1910.01108)
+- [Chung et al., Scaling Instruction-Finetuned Language Models (2022)](https://arxiv.org/abs/2210.11416)
+
+Academic research only; not a medical recommendation system.
