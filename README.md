@@ -35,6 +35,17 @@ The academic report describes 161,297 training reviews and 53,766 test reviews f
 
 These values are reported in the original academic report and have not been independently reproduced. Ten-class classification remains challenging; the model is affected by imbalanced rating frequencies. The report does not provide quantitative evaluation of summary quality or sentiment accuracy.
 
+## Original notebook experiments
+
+The recovered Colab notebook contains two DistilBERT training implementations using 30,000 training and 6,000 validation samples, a 256-token limit, batch size 16, and three configured epochs.
+
+| Experiment | Validation accuracy | Weighted F1 |
+| --- | ---: | ---: |
+| Baseline | 47.97% | 44.29% |
+| Class-weighted | 42.12% | 42.57% |
+
+These are recorded notebook outputs, not independently rerun results. The notebook configuration differs from the final report; the report results above are kept separate. Class weighting did not improve aggregate accuracy or weighted F1 in this notebook experiment. The recovered notebook does not contain the FLAN-T5 implementation.
+
 ## Repository status
 
 This is a portfolio case study based on the academic project report, not a runnable source-code release. The original implementation, full report, model weights, raw reviews and generated review-level outputs are not included.
