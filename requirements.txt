@@ -1,0 +1,9 @@
+torch
+transformers==5.10.2
+datasets==4.0.0
+accelerate
+numpy
+pandas
+scikit-learn
+sentencepiece
+openpyxl
