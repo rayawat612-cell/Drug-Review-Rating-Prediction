@@ -48,7 +48,17 @@ These are recorded notebook outputs, not independently rerun results. The notebo
 
 ## Repository status
 
-This is a portfolio case study based on the academic project report, not a runnable source-code release. The original implementation, full report, model weights, raw reviews and generated review-level outputs are not included.
+This portfolio includes the cleaned DistilBERT training notebook, a newly written rating inference script, a reconstructed FLAN-T5 implementation based on the report (not the original submitted generative code), dependency information and helper tests. Raw reviews, full report, model weights and review-level outputs are excluded.
+
+## Running the project
+
+1. Install dependencies: `pip install -r requirements.txt`.
+2. Open [the notebook](notebooks/drug_rating_distilbert.ipynb) in Colab with authorized training and test CSV files and a compatible GPU.
+3. After training, run `python src/predict_ratings.py --input data/drugsComTest_raw.csv --model drug_rating_task/outputs/model/distilbert_baseline/best_model`.
+4. Run `python src/generative_analysis.py --input outputs/test_predictions_base.csv --limit 20` for a small generation run.
+5. Run helper tests: `python -m unittest discover -s tests -v`.
+
+Full training, dependency installation and end-to-end execution have not been independently verified. Keep review-level outputs private.
 
 ## References
 
